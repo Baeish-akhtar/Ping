@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrainPing</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <main class="home">
+    <header class="hero">
+      <div class="dial" aria-hidden="true">
+        <svg viewBox="0 0 160 95" class="dial-svg">
+          <path
+            class="dial-track"
+            d="M 20 80 A 60 60 0 0 1 140 80"
+            fill="none"
+            stroke-width="10"
+            stroke-linecap="round"
+          />
+          <path
+            class="dial-arc"
+            d="M 20 80 A 60 60 0 0 1 140 80"
+            fill="none"
+            stroke-width="10"
+            stroke-linecap="round"
+          />
+          <g class="dial-needle">
+            <line x1="80" y1="80" x2="80" y2="28" stroke-width="4" stroke-linecap="round" />
+            <circle cx="80" cy="80" r="6" />
+          </g>
+        </svg>
+      </div>
+      <h1>BrainPing</h1>
+      <p class="tagline">How fast is your brain today?</p>
+    </header>
+
+    <section class="games" aria-label="BrainPing games">
+      <a href="typing.html" class="game-card playable">
+        <div class="card-top">
+          <h2>Type Ping</h2>
+          <span class="badge badge-live">Play</span>
+        </div>
+        <p class="card-desc">Test your typing speed and accuracy in a 30-second sprint.</p>
+        <p class="card-score" id="typing-score" hidden></p>
+      </a>
+
+      <div class="game-card disabled" aria-disabled="true">
+        <div class="card-top">
+          <h2>Tap Ping</h2>
+          <span class="badge badge-soon">Coming soon</span>
+        </div>
+        <p class="card-desc">React as quickly as you can when the signal flashes.</p>
+      </div>
+
+      <div class="game-card disabled" aria-disabled="true">
+        <div class="card-top">
+          <h2>Colour Ping</h2>
+          <span class="badge badge-soon">Coming soon</span>
+        </div>
+        <p class="card-desc">Match the word or the colour before the clock runs out.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script>
+    const scores = getScores();
+    if (scores && scores.typing && scores.typing.label) {
+      const scoreEl = document.getElementById("typing-score");
+      scoreEl.textContent = "Last score: " + scores.typing.label;
+      scoreEl.hidden = false;
+    }
+  </script>
+</body>
+</html>

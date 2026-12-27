@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <title>Type Ping — BrainPing</title>
+  <link rel="stylesheet" href="typing.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="title-row">
+        <h1>Type Ping</h1>
+        <div class="header-actions">
+          <a href="index.html" class="home-link">Home</a>
+          <span class="brand-tag">BrainPing</span>
+        </div>
+      </div>
+      <p class="instructions">Type the passage below as fast and accurately as you can in 60 seconds.</p>
+    </header>
+
+    <div class="hud" id="hud">
+      <section class="stats" aria-label="Live game stats">
+        <div class="stat-card">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="timer-display">60s</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">WPM</span>
+          <span class="stat-value" id="wpm-display">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Accuracy</span>
+          <span class="stat-value" id="accuracy-display">0%</span>
+        </div>
+      </section>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <section class="passage-wrapper">
+      <section class="passage-box" id="passage-box" aria-label="Typing passage">
+        <div class="passage-text" id="passage-text"></div>
+      </section>
+      <input
+        type="text"
+        id="typing-input"
+        class="typing-input"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        inputmode="text"
+        aria-label="Type the passage here"
+      />
+      <button type="button" class="focus-prompt" id="focus-prompt" hidden>
+        Click or tap to continue
+      </button>
+    </section>
+
+    <section class="controls">
+      <button type="button" id="restart-btn" class="restart-btn">Restart</button>
+    </section>
+  </main>
+
+  <div class="red-flash" id="red-flash" aria-hidden="true"></div>
+
+  <section class="times-up-overlay" id="times-up-overlay" hidden aria-live="polite" aria-label="Time's up summary">
+    <div class="times-up-card">
+      <h2 class="times-up-title">TIME'S UP!</h2>
+      <div class="times-up-stats">
+        <div class="times-up-stat">
+          <span class="stat-label">WPM</span>
+          <span class="times-up-value" id="final-wpm">0</span>
+        </div>
+        <div class="times-up-stat">
+          <span class="stat-label">Accuracy</span>
+          <span class="times-up-value" id="final-accuracy">0%</span>
+        </div>
+      </div>
+      <div class="times-up-actions">
+        <button type="button" id="modal-restart-btn" class="restart-btn">Restart</button>
+        <a href="index.html" class="home-btn">Home</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="shared.js"></script>
+  <script src="typing.js"></script>
+</body>
+</html>
